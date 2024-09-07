@@ -302,7 +302,7 @@
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
         <DCCReference Include="SimpleTypesMain.pas">
-            <Form>Form26</Form>
+            <Form>SimpleTypeViewForm</Form>
             <FormType>fmx</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">

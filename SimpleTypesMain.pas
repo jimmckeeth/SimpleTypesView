@@ -9,24 +9,32 @@ uses
   FMX.Controls.Presentation, FMX.StdCtrls, FMX.Layouts, FMX.Objects, System.TypInfo,
   FMX.ListBox;
   {$M+}
+
 type
   TypeUnion = record
+    const
+      GuidIndex = 10;
+      ShortStringIndex = 11;
+      WideCharIndex = 12;
+      Real48Index = 6;
+      BytesIndex = 0;
     case byte of
-      0: (AsBytes: array [0..15] of Byte);
+      BytesIndex: (AsBytes: array [0..15] of Byte);
       1: (AsCardinal: Cardinal);
       2: (AsInteger: Integer);
       3: (AsInt64: Int64);
       4: (AsSingle: Single);
       5: (AsDouble: Double);
-      6: (AsReal48: Real48);
+      Real48Index: (AsReal48: Real48);
       7: (AsExtended: Extended);
-      8: (AsGuid: TGUID);
+      8: (AsCurrency: Currency);
       9: (AsComp: Comp);
-      10: (AsCurrency: Currency);
-      11: (AsShortString: string[16]);
-      12: (AsWideChar: array [0..15] of WideChar);
+      GuidIndex: (AsGuid: TGUID);
+      ShortStringIndex: (AsShortString: string[15]);
+      WideCharIndex: (AsWideChar: array [0..7] of WideChar);
   end;
-  TForm26 = class(TForm)
+  type
+  TSimpleTypeViewForm = class(TForm)
     TrackBar1: TTrackBar;
     StringGrid1: TStringGrid;
     StringColumn1: TStringColumn;
@@ -150,20 +158,29 @@ type
     ZeroButtons: TObjectList<TSpeedButton>;
     TheValue: TypeUnion;
     TrackerUpdating: Boolean;
+    Brush: TStrokeBrush;
+
     procedure TrackBarTracking(bar: TTrackBar; x, y: Single);
     procedure UpdateDisplay;
     procedure PopulateGrid;
     procedure UpdateTrackers;
+    procedure RandomizeSliders;
+    procedure AllMax;
   public
     { Public declarations }
   end;
 
 var
-  Form26: TForm26;
+  SimpleTypeViewForm: TSimpleTypeViewForm;
 
 implementation
 
 {$R *.fmx}
+
+const
+  MinInteger = -2147483648;
+  MaxInt64 = 9223372036854775807;
+  MinInt64 = -9223372036854775808;
 
 function BytesToHexString(const Bytes: array of byte): string;
 var
@@ -174,13 +191,13 @@ begin
     Result := Result + IntToHex(Bytes[i], 2);
 end;
 
-procedure TForm26.PopulateGrid;
+procedure TSimpleTypeViewForm.PopulateGrid;
 begin
   var ctx := TRttiContext.Create;
   try
     var TypeData := ctx.GetType(TypeInfo(TypeUnion));
-
     var Fields := TypeData.GetFields;
+    StringGrid1.RowCount := Length(Fields);
     for var I := 0 to Pred(Length(Fields)) do
     begin
       StringGrid1.Cells[0,i] := Fields[i].Name;
@@ -189,7 +206,7 @@ begin
       begin
         StringGrid1.Cells[2, i] := Fields[I].FieldType.TypeSize.ToString;
         case i of
-          8 : StringGrid1.Cells[1, i] := TheValue.AsGuid.ToString;
+          TheValue.GuidIndex : StringGrid1.Cells[1, i] := TheValue.AsGuid.ToString;
         else
           StringGrid1.Cells[1, i] := Fields[I].GetValue(@TheValue).ToString;
         end;
@@ -197,19 +214,19 @@ begin
       else
       begin
         case i of
-          0: begin
+          TheValue.BytesIndex: begin
             StringGrid1.Cells[1, I] := BytesToHexString(TheValue.AsBytes);
             StringGrid1.Cells[2, I] := Length(TheValue.AsBytes).ToString;
           end;
-          6: begin
+          TheValue.Real48Index: begin
             StringGrid1.Cells[1, I] := FloatToStr(TheValue.AsReal48);
             StringGrid1.Cells[2, I] := SizeOf(TheValue.AsReal48).ToString;
           end;
-          11: begin
+          TheValue.ShortStringIndex: begin
             StringGrid1.Cells[2, I] := (SizeOf(TheValue.AsShortString)*SizeOf(TheValue.AsShortString[1])).ToString;
             StringGrid1.Cells[1, i] := string(TheValue.AsShortString);
           end;
-          12: begin
+          TheValue.WideCharIndex: begin
             StringGrid1.Cells[2, I] := (Length(TheValue.AsWideChar)*SizeOf(TheValue.AsWideChar[1])).ToString;
             StringGrid1.Cells[1, i] := TheValue.AsWideChar;
           end;
@@ -242,7 +259,7 @@ begin
   Result := ControlXSort(Left, Right);
 end;
 
-procedure TForm26.FloatValueChange(Sender: TObject);
+procedure TSimpleTypeViewForm.FloatValueChange(Sender: TObject);
 begin
   case FloatSize.ItemIndex of
     0: case FloatValue.ItemIndex of
@@ -273,9 +290,11 @@ begin
   UpdateTrackers;
 end;
 
-procedure TForm26.FormCreate(Sender: TObject);
+procedure TSimpleTypeViewForm.FormCreate(Sender: TObject);
 begin
   TrackerUpdating := False;
+  Brush :=  TStrokeBrush.Create(TBrushKind.Solid, TAlphaColors.Black);
+
 
   ZeroButtons := TObjectList<TSpeedButton>.Create;
   for var i := 0 to pred(ZeroLayout.ChildrenCount) do
@@ -302,15 +321,16 @@ begin
   FillChar(TheValue, SizeOf(TheValue), #0);
 
   PopulateGrid;
+  AllMax;
 end;
 
-procedure TForm26.TrackBar1Change(Sender: TObject);
+procedure TSimpleTypeViewForm.TrackBar1Change(Sender: TObject);
 begin
   if TrackerUpdating then exit;
   UpdateDisplay;
 end;
 
-procedure TForm26.UpdateTrackers;
+procedure TSimpleTypeViewForm.UpdateTrackers;
 begin
   TrackerUpdating := True;
   try
@@ -324,34 +344,43 @@ begin
   UpdateDisplay;
 end;
 
-procedure TForm26.UpdateDisplay;
+procedure TSimpleTypeViewForm.UpdateDisplay;
 begin
   for var i := 0 to pred(Trackers.Count) do
   begin
     TheValue.AsBytes[i] := 255-Trunc(Trackers[i].Value);
     HexDisplays[i].Text := Format('$%x',[TheValue.AsBytes[i]]);
-    var innerLabel := Trackers[i].Children[1] as TLabel;
-    innerLabel.Position.Y := (Trackers[i].Value/Trackers[i].Max) * Trackers[i].Height;
-    if Trackers[i].Value < Trackers[i].Max/2 then
-      innerLabel.Position.Y := innerLabel.Position.Y + Trackers[i].Thumb.Height/2
-    else
-      innerLabel.Position.Y := innerLabel.Position.Y - Trackers[i].Thumb.Height*2;
+    if Trackers[i].ChildrenCount > 0 then
+    begin
+      try
+        var innerLabel := Trackers[i].Children[1] as TLabel;
+        innerLabel.Position.Y := (Trackers[i].Value/Trackers[i].Max) * Trackers[i].Height;
+        if Trackers[i].Value < Trackers[i].Max/2 then
+          innerLabel.Position.Y := innerLabel.Position.Y + Trackers[i].Thumb.Height/2
+        else
+          innerLabel.Position.Y := innerLabel.Position.Y - Trackers[i].Thumb.Height*2;
 
-    innerLabel.Text := IntToStr(Round(Trackers[i].Value));
+        innerLabel.Text := IntToStr(Round(255-Trackers[i].Value));
+      except on EArgumentOutOfRangeException do
+
+      end;
+    end;
   end;
   PopulateGrid;
 end;
 
-procedure TForm26.StringGrid1EditingDone(Sender: TObject; const ACol, ARow: Integer);
+procedure TSimpleTypeViewForm.StringGrid1EditingDone(Sender: TObject; const ACol, ARow: Integer);
 begin
   var StringValue := StringGrid1.Cells[1, ARow];
   case ARow of
-    0:;
-    6: TheValue.AsReal48 := StrToFloat(StringValue);
-    11: TheValue.AsShortString := ShortString(StringValue);
-    12: for var i := 0 to pred(Length(TheValue.AsWideChar)) do
-          if i < pred(Length(StringValue)) then
-            TheValue.AsWideChar[i-1] := StringValue[i];
+    TheValue.BytesIndex:;
+    TheValue.Real48Index: TheValue.AsReal48 := StrToFloat(StringValue);
+    TheValue.ShortStringIndex: TheValue.AsShortString := ShortString(StringValue);
+    TheValue.WideCharIndex: begin
+      for var i := 0 to pred(Length(TheValue.AsWideChar)) do
+        if i < Length(StringValue) then
+          TheValue.AsWideChar[i] := StringValue[i+1];
+    end;
   end;
   var ctx := TRttiContext.Create;
   try
@@ -373,84 +402,96 @@ begin
   UpdateDisplay;
 end;
 
-procedure TForm26.SpeedButton10Click(Sender: TObject);
+procedure TSimpleTypeViewForm.AllMax;
 begin
   TrackerUpdating := True;
   try
     for var i := 0 to Pred(Trackers.Count) do
-      Trackers[i].Value := 0;//inverted
+      Trackers[i].Value := Trackers[i].Min;//inverted.
   finally
     TrackerUpdating := False;
   end;
+  UpdateDisplay;
+
+end;
+
+procedure TSimpleTypeViewForm.SpeedButton10Click(Sender: TObject);
+begin
+  AllMax;
+end;
+
+procedure TSimpleTypeViewForm.RandomizeSliders();
+begin
+  TrackerUpdating := True;
+  try
+    for var i := 0 to Pred(Trackers.Count) do
+      Trackers[i].Value := Random(Trunc(Trackers[i].Max));
+  finally
+    TrackerUpdating := False;
+  end;
+  UpdateDisplay;
+end;
+
+procedure TSimpleTypeViewForm.SpeedButton11Click(Sender: TObject);
+begin
+  RandomizeSliders;
+end;
+
+procedure TSimpleTypeViewForm.SpeedButton21Click(Sender: TObject);
+begin
+  TheValue.AsInteger := MaxInt;
   UpdateTrackers;
 end;
 
-procedure TForm26.SpeedButton11Click(Sender: TObject);
+procedure TSimpleTypeViewForm.SpeedButton9Click(Sender: TObject);
 begin
   TrackerUpdating := True;
   try
     for var i := 0 to Pred(Trackers.Count) do
-      Trackers[i].Value := Random($FF);
+      Trackers[i].Value := Trackers[i].Max;//inverted.
   finally
     TrackerUpdating := False;
   end;
   UpdateDisplay;
 end;
 
-procedure TForm26.SpeedButton21Click(Sender: TObject);
-begin
-  TheValue.AsInteger := MaxInt;
-end;
-
-procedure TForm26.SpeedButton9Click(Sender: TObject);
-begin
-  TrackerUpdating := True;
-  try
-    for var i := 0 to Pred(Trackers.Count) do
-      Trackers[i].Value := 255;//inverted
-  finally
-    TrackerUpdating := False;
-  end;
-  UpdateDisplay;
-end;
-
-procedure TForm26.StringGrid1CellClick(const Column: TColumn;
+procedure TSimpleTypeViewForm.StringGrid1CellClick(const Column: TColumn;
   const Row: Integer);
 begin
-  if Column.ReadOnly then
+  if Column.ReadOnly or (Row = TheValue.BytesIndex) or (Row = TheValue.GuidIndex) then
     StringGrid1.Options := StringGrid1.Options - [TGridOption.Editing]
   else
     StringGrid1.Options := StringGrid1.Options + [TGridOption.Editing]
 end;
 
-procedure TForm26.Label1Click(Sender: TObject);
+procedure TSimpleTypeViewForm.Label1Click(Sender: TObject);
 begin
   for var i := 0 to pred(HexDisplays.Count) do
   begin
     if Sender = HexDisplays[i] then
     begin
-      Trackers[i].Value := Trackers[i].Min; //inverted
+      Trackers[i].Value := Trackers[i].Min; //inverted.
       Exit;
     end;
   end;
 end;
 
-procedure TForm26.TrackBarTracking(bar: TTrackBar; x,y: Single);
+procedure TSimpleTypeViewForm.TrackBarTracking(bar: TTrackBar; x,y: Single);
 begin
   y := y - bar.Position.Y;
   bar.Value := bar.Max * (y/bar.Height);
 end;
 
-procedure TForm26.zero1Click(Sender: TObject);
+procedure TSimpleTypeViewForm.zero1Click(Sender: TObject);
 begin
   for var i := 0 to pred(ZeroButtons.Count) do
   begin
     if Sender = ZeroButtons[i] then
-      Trackers[i].Value := Trackers[i].Max; // inverted
+      Trackers[i].Value := Trackers[i].Max; // inverted.
   end;
 end;
 
-procedure TForm26.TrackBar1MouseDown(Sender: TObject; Button: TMouseButton;
+procedure TSimpleTypeViewForm.TrackBar1MouseDown(Sender: TObject; Button: TMouseButton;
   Shift: TShiftState; X, Y: Single);
 begin
   if not (sender is TTrackBar) then ShowMessage((Sender as TControl).Name);
@@ -458,7 +499,7 @@ begin
     TrackBarTracking(Sender as TTrackBar, X, Y);
 end;
 
-procedure TForm26.TrackBar1MouseMove(Sender: TObject; Shift: TShiftState;
+procedure TSimpleTypeViewForm.TrackBar1MouseMove(Sender: TObject; Shift: TShiftState;
   X, Y: Single);
 begin
   if not (sender is TTrackBar) then ShowMessage((Sender as TControl).Name);

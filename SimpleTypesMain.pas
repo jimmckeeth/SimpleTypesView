@@ -321,7 +321,7 @@ begin
   FillChar(TheValue, SizeOf(TheValue), #0);
 
   PopulateGrid;
-  AllMax;
+  RandomizeSliders;
 end;
 
 procedure TSimpleTypeViewForm.TrackBar1Change(Sender: TObject);
@@ -350,20 +350,22 @@ begin
   begin
     TheValue.AsBytes[i] := 255-Trunc(Trackers[i].Value);
     HexDisplays[i].Text := Format('$%x',[TheValue.AsBytes[i]]);
-    if Trackers[i].ChildrenCount > 0 then
+    // The Tracker's thumb is a child only after it renders on the screen. Before then it is nil
+    if Trackers[i].ChildrenCount >= 1 then
     begin
-      try
-        var innerLabel := Trackers[i].Children[1] as TLabel;
-        innerLabel.Position.Y := (Trackers[i].Value/Trackers[i].Max) * Trackers[i].Height;
+      // The thumb is Children[0] after it renders, which changes the order
+      var innerLabel := Trackers[i].Children[pred(Trackers[i].ChildrenCount)] as TLabel;
+      innerLabel.Position.Y := (Trackers[i].Value/Trackers[i].Max) * Trackers[i].Height;
+      // Make sure the thumb exists
+      if Assigned(Trackers[i].Thumb) then
+      begin
         if Trackers[i].Value < Trackers[i].Max/2 then
           innerLabel.Position.Y := innerLabel.Position.Y + Trackers[i].Thumb.Height/2
         else
           innerLabel.Position.Y := innerLabel.Position.Y - Trackers[i].Thumb.Height*2;
-
-        innerLabel.Text := IntToStr(Round(255-Trackers[i].Value));
-      except on EArgumentOutOfRangeException do
-
       end;
+
+      innerLabel.Text := IntToStr(Round(255-Trackers[i].Value));
     end;
   end;
   PopulateGrid;

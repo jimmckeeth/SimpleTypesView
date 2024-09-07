@@ -1,4 +1,4 @@
-# SimpleTypesView
+# Delphi Simple Types Viewer
 _View and edit the value of simple types in Delphi_
 
 How well do you know the simple types in Delphi? This makes use of a variant record to store multiple simple types in the same memory. This lets you see how each type is stored in memory, and see how a value in one type looks when converted into a different type.

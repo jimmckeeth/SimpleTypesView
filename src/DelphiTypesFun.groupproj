@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{D78710D9-31BA-4102-B587-DAB1AD22BAC1}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="SimpleTypesViewer.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="ManyNaNs.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="NaNSignalBug.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="SimpleTypesViewer">
+        <MSBuild Projects="SimpleTypesViewer.dproj"/>
+    </Target>
+    <Target Name="SimpleTypesViewer:Clean">
+        <MSBuild Projects="SimpleTypesViewer.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="SimpleTypesViewer:Make">
+        <MSBuild Projects="SimpleTypesViewer.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ManyNaNs">
+        <MSBuild Projects="ManyNaNs.dproj"/>
+    </Target>
+    <Target Name="ManyNaNs:Clean">
+        <MSBuild Projects="ManyNaNs.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ManyNaNs:Make">
+        <MSBuild Projects="ManyNaNs.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NaNSignalBug">
+        <MSBuild Projects="NaNSignalBug.dproj"/>
+    </Target>
+    <Target Name="NaNSignalBug:Clean">
+        <MSBuild Projects="NaNSignalBug.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NaNSignalBug:Make">
+        <MSBuild Projects="NaNSignalBug.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="SimpleTypesViewer;ManyNaNs;NaNSignalBug"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="SimpleTypesViewer:Clean;ManyNaNs:Clean;NaNSignalBug:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="SimpleTypesViewer:Make;ManyNaNs:Make;NaNSignalBug:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

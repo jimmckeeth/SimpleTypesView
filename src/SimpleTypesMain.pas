@@ -7,7 +7,7 @@ uses
   FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs,
   System.Rtti, FMX.Grid.Style, FMX.Grid, FMX.ScrollBox, Generics.Collections, Generics.Defaults,
   FMX.Controls.Presentation, FMX.StdCtrls, FMX.Layouts, FMX.Objects, System.TypInfo,
-  FMX.ListBox, FMX.TabControl, FMX.Memo.Types, FMX.Memo;
+  FMX.ListBox, FMX.TabControl, FMX.Memo.Types, FMX.Memo, uBitFrame;
   {$M+}
 
 type
@@ -18,6 +18,8 @@ type
       WideCharIndex = 12;
       Real48Index = 6;
       BytesIndex = 0;
+//      AnsiShortStringIndex = 13;
+//      AnsiLongStringIndex = 14;
     case byte of
       BytesIndex: (AsBytes: array [0..15] of Byte);
       1: (AsCardinal: Cardinal);
@@ -32,6 +34,7 @@ type
       GuidIndex: (AsGuid: TGUID);
       ShortStringIndex: (AsShortString: string[15]);
       WideCharIndex: (AsWideChar: array [0..7] of WideChar);
+      //AnsiShortStringIndex: (AsAnsiString: AnsiString);
   end;
   type
   TSimpleTypeViewForm = class(TForm)
@@ -135,6 +138,15 @@ type
     FloatSize: TComboBox;
     FloatValue: TComboBox;
     Layout1: TLayout;
+    HorzScrollBox1: THorzScrollBox;
+    frmBit1: TfrmBit;
+    frmBit2: TfrmBit;
+    frmBit3: TfrmBit;
+    frmBit4: TfrmBit;
+    frmBit5: TfrmBit;
+    frmBit6: TfrmBit;
+    frmBit7: TfrmBit;
+    frmBit8: TfrmBit;
     procedure FormCreate(Sender: TObject);
     procedure TrackBar1Change(Sender: TObject);
     procedure TrackBar1MouseMove(Sender: TObject; Shift: TShiftState; X,
@@ -335,7 +347,6 @@ begin
   TrackerUpdating := False;
   Brush :=  TStrokeBrush.Create(TBrushKind.Solid, TAlphaColors.Black);
 
-
   ZeroButtons := TObjectList<TSpeedButton>.Create;
   for var i := 0 to pred(ZeroLayout.ChildrenCount) do
   begin
@@ -362,6 +373,7 @@ begin
 
   PopulateGrid;
   RandomizeSliders;
+
 
 end;
 

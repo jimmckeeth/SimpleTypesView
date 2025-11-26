@@ -9,9 +9,6 @@
         <Projects Include="ManyNaNs.dproj">
             <Dependencies/>
         </Projects>
-        <Projects Include="NaNSignalBug.dproj">
-            <Dependencies/>
-        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -38,23 +35,14 @@
     <Target Name="ManyNaNs:Make">
         <MSBuild Projects="ManyNaNs.dproj" Targets="Make"/>
     </Target>
-    <Target Name="NaNSignalBug">
-        <MSBuild Projects="NaNSignalBug.dproj"/>
-    </Target>
-    <Target Name="NaNSignalBug:Clean">
-        <MSBuild Projects="NaNSignalBug.dproj" Targets="Clean"/>
-    </Target>
-    <Target Name="NaNSignalBug:Make">
-        <MSBuild Projects="NaNSignalBug.dproj" Targets="Make"/>
-    </Target>
     <Target Name="Build">
-        <CallTarget Targets="SimpleTypesViewer;ManyNaNs;NaNSignalBug"/>
+        <CallTarget Targets="SimpleTypesViewer;ManyNaNs"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="SimpleTypesViewer:Clean;ManyNaNs:Clean;NaNSignalBug:Clean"/>
+        <CallTarget Targets="SimpleTypesViewer:Clean;ManyNaNs:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="SimpleTypesViewer:Make;ManyNaNs:Make;NaNSignalBug:Make"/>
+        <CallTarget Targets="SimpleTypesViewer:Make;ManyNaNs:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

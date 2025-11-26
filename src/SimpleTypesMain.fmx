@@ -2,8 +2,8 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
   Left = 0
   Top = 0
   Caption = 'Delphi Simple Type Viewer'
-  ClientHeight = 500
-  ClientWidth = 920
+  ClientHeight = 661
+  ClientWidth = 1012
   FormFactor.Width = 320
   FormFactor.Height = 480
   FormFactor.Devices = [Desktop]
@@ -11,16 +11,16 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
   DesignerMasterStyle = 0
   object Layout1: TLayout
     Align = Client
-    Size.Width = 920.000000000000000000
-    Size.Height = 460.000000000000000000
+    Size.Width = 1012.000000000000000000
+    Size.Height = 661.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 0
     object StringGrid1: TStringGrid
       Align = Client
       CanFocus = True
       ClipChildren = True
-      Size.Width = 433.000000000000000000
-      Size.Height = 426.000000000000000000
+      Size.Width = 525.000000000000000000
+      Size.Height = 627.000000000000000000
       Size.PlatformDefault = False
       TextSettings.Font.Size = 16.000000000000000000
       StyledSettings = [Family, Style, FontColor]
@@ -28,8 +28,8 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       Options = [Editing, RowLines, Tabs, Header, HeaderClick, CancelEditingByDefault, AutoDisplacement]
       OnEditingDone = StringGrid1EditingDone
       OnCellClick = StringGrid1CellClick
-      Viewport.Width = 433.000000000000000000
-      Viewport.Height = 426.000000000000000000
+      Viewport.Width = 505.000000000000000000
+      Viewport.Height = 602.000000000000000000
       object StringColumn1: TStringColumn
         Locked = True
         Header = 'Type'
@@ -40,7 +40,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       object StringColumn2: TStringColumn
         Header = 'Value'
         HeaderSettings.TextSettings.WordWrap = False
-        Size.Width = 353.000000000000000000
+        Size.Width = 297.000000000000000000
       end
       object StringColumn3: TStringColumn
         Header = 'Size'
@@ -50,12 +50,14 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       end
     end
     object ToolBar1: TToolBar
-      Size.Width = 920.000000000000000000
+      Size.Width = 1012.000000000000000000
       Size.Height = 34.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 2
       object SpeedButton9: TSpeedButton
         Align = Left
+        Margins.Left = 10.000000000000000000
+        Position.X = 10.000000000000000000
         Size.Width = 45.000000000000000000
         Size.Height = 34.000000000000000000
         Size.PlatformDefault = False
@@ -64,7 +66,8 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       end
       object SpeedButton10: TSpeedButton
         Align = Left
-        Position.X = 45.000000000000000000
+        Margins.Left = 10.000000000000000000
+        Position.X = 65.000000000000000000
         Size.Width = 45.000000000000000000
         Size.Height = 34.000000000000000000
         Size.PlatformDefault = False
@@ -74,7 +77,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       object SpeedButton11: TSpeedButton
         Align = Right
         StyledSettings = [Family, Style, FontColor]
-        Position.X = 875.000000000000000000
+        Position.X = 967.000000000000000000
         Size.Width = 45.000000000000000000
         Size.Height = 34.000000000000000000
         Size.PlatformDefault = False
@@ -85,7 +88,8 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       end
       object SpeedButton21: TSpeedButton
         Align = Left
-        Position.X = 90.000000000000000000
+        Margins.Left = 10.000000000000000000
+        Position.X = 120.000000000000000000
         Size.Width = 45.000000000000000000
         Size.Height = 34.000000000000000000
         Size.PlatformDefault = False
@@ -98,9 +102,9 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           'Double'
           'Extended')
         ItemIndex = 2
-        Position.X = 143.000000000000000000
+        Position.X = 183.000000000000000000
         Position.Y = 8.000000000000000000
-        Size.Width = 82.000000000000000000
+        Size.Width = 98.000000000000000000
         Size.Height = 22.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 2
@@ -116,9 +120,9 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           '+'#9854#65039
           '-'#9854#65039
           #949)
-        Position.X = 233.000000000000000000
+        Position.X = 313.000000000000000000
         Position.Y = 8.000000000000000000
-        Size.Width = 64.000000000000000000
+        Size.Width = 106.000000000000000000
         Size.Height = 22.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
@@ -131,10 +135,10 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       HitTest = True
       Margins.Top = 10.000000000000000000
       Margins.Bottom = 10.000000000000000000
-      Position.X = 433.000000000000000000
+      Position.X = 525.000000000000000000
       Position.Y = 44.000000000000000000
-      Size.Width = 487.000000000000000000
-      Size.Height = 406.000000000000000000
+      Size.Width = 476.000000000000000000
+      Size.Height = 607.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
       object Line2: TLine
@@ -144,7 +148,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Opacity = 0.300000011920929000
         Position.X = 331.000000000000000000
         Size.Width = 25.000000000000000000
-        Size.Height = 406.000000000000000000
+        Size.Height = 607.000000000000000000
         Size.PlatformDefault = False
       end
       object Line1: TLine
@@ -154,7 +158,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Opacity = 0.300000011920929000
         Position.X = 219.000000000000000000
         Size.Width = 25.000000000000000000
-        Size.Height = 406.000000000000000000
+        Size.Height = 607.000000000000000000
         Size.PlatformDefault = False
       end
       object Line10: TLine
@@ -164,7 +168,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Opacity = 0.300000011920929000
         Position.X = 107.000000000000000000
         Size.Width = 25.000000000000000000
-        Size.Height = 406.000000000000000000
+        Size.Height = 607.000000000000000000
         Size.PlatformDefault = False
       end
       object HexLayout: TLayout
@@ -174,7 +178,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Margins.Bottom = 10.000000000000000000
         Position.X = 15.000000000000000000
         Position.Y = 23.000000000000000000
-        Size.Width = 462.000000000000000000
+        Size.Width = 451.000000000000000000
         Size.Height = 23.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 2
@@ -360,8 +364,8 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         HitTest = True
         Margins.Left = 15.000000000000000000
         Margins.Right = 10.000000000000000000
-        Size.Width = 462.000000000000000000
-        Size.Height = 322.000000000000000000
+        Size.Width = 451.000000000000000000
+        Size.Height = 523.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 3
         object TrackBar1: TTrackBar
@@ -372,7 +376,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 9.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 15
           OnChange = TrackBar1Change
@@ -397,7 +401,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 37.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 14
           OnChange = TrackBar1Change
@@ -422,7 +426,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 65.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 12
           OnChange = TrackBar1Change
@@ -447,7 +451,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 93.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 10
           OnChange = TrackBar1Change
@@ -472,7 +476,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 121.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 13
           OnChange = TrackBar1Change
@@ -497,7 +501,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 149.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 11
           OnChange = TrackBar1Change
@@ -522,7 +526,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 177.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 9
           OnChange = TrackBar1Change
@@ -547,7 +551,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 205.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 8
           OnChange = TrackBar1Change
@@ -572,7 +576,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 233.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 7
           OnChange = TrackBar1Change
@@ -597,7 +601,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 261.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 5
           OnChange = TrackBar1Change
@@ -622,7 +626,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 289.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 3
           OnChange = TrackBar1Change
@@ -647,7 +651,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 320.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 1
           OnChange = TrackBar1Change
@@ -672,7 +676,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 348.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 6
           OnChange = TrackBar1Change
@@ -697,7 +701,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 376.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 4
           OnChange = TrackBar1Change
@@ -722,7 +726,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 404.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 2
           OnChange = TrackBar1Change
@@ -747,7 +751,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 435.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 322.000000000000000000
+          Size.Height = 523.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
           OnChange = TrackBar1Change
@@ -770,7 +774,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Margins.Left = 15.000000000000000000
         Margins.Right = 10.000000000000000000
         Position.X = 15.000000000000000000
-        Size.Width = 462.000000000000000000
+        Size.Width = 451.000000000000000000
         Size.Height = 23.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 1
@@ -958,8 +962,8 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Margins.Top = 5.000000000000000000
         Margins.Right = 10.000000000000000000
         Position.X = 10.000000000000000000
-        Position.Y = 383.000000000000000000
-        Size.Width = 467.000000000000000000
+        Position.Y = 584.000000000000000000
+        Size.Width = 456.000000000000000000
         Size.Height = 23.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 0

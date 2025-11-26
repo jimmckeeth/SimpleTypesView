@@ -173,7 +173,7 @@ type
     TrackerUpdating: Boolean;
     Brush: TStrokeBrush;
 
-    procedure TrackBarTracking(bar: TTrackBar; x, y: Single);
+    procedure TrackBarTracking(bar: TtrackBar; x, y: Single);
     procedure UpdateDisplay;
     procedure PopulateGrid;
     procedure UpdateTrackers;
@@ -181,8 +181,6 @@ type
     procedure AllMax;
     procedure AllZeros;
     function CountFrom(const Start, Increment: Single; Memo: TMemo; ShowLabel: TLabel): UInt64;
-  public
-    { Public declarations }
   end;
 
 var
@@ -537,7 +535,7 @@ begin
   end;
 end;
 
-procedure TSimpleTypeViewForm.TrackBarTracking(bar: TTrackBar; x,y: Single);
+procedure TSimpleTypeViewForm.TrackBarTracking(bar: TtrackBar; x, y: Single);
 begin
   y := y - bar.Position.Y;
   bar.Value := bar.Max * (y/bar.Height);

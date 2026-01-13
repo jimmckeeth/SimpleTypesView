@@ -1,4 +1,5 @@
 object frmByte: TfrmByte
+  ClipChildren = True
   Size.Width = 114.000000000000000000
   Size.Height = 38.000000000000000000
   Size.PlatformDefault = False

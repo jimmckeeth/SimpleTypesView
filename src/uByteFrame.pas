@@ -40,6 +40,7 @@ type
     procedure ckBitMouseEnter(Sender: TObject);
     procedure ckBitMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Single);
     procedure SetInvert(const Value: Boolean);
+    procedure DoChange;
 
   public
 
@@ -68,24 +69,26 @@ begin
     ByteValue := $00
   else
     ByteValue := $FF;
+  DoChange;
 end;
 
 procedure TfrmByte.btnAllToggleClick(Sender: TObject);
 begin
   // Invert the current bits (NOT operation)
   ByteValue := not ByteValue;
+  DoChange;
 end;
 
 procedure TfrmByte.btnRandomClick(Sender: TObject);
 begin
   // Generate a random byte (0..255)
   ByteValue := Random($100);
+  DoChange;
 end;
 
 procedure TfrmByte.ckBitChange(Sender: TObject);
 begin
-  if Assigned(FOnChange) then
-    FOnChange(self);
+  DoChange;
   lblByteValue.Text := '$'+IntToHex(GetValue, 1);
 end;
 
@@ -118,6 +121,20 @@ begin
   btnRandom := TButton.Create(Self);
   lblByteValue := TLabel.Create(Self);
 
+  for var I := 1 to 8 do
+  begin
+    FBits[i].Name := 'ckBit' + IntToStr(I);
+    FBits[i].TabOrder := I + 1;
+    FBits[i].Text := '';
+    FBits[i].OnChange := ckBitChange;
+    FBits[i].OnMouseMove := ckBitMouseMove;
+    FBits[i].OnMouseEnter := ckBitMouseEnter;
+    FBits[i].Position.X := (I - 1) * 12;
+    FBits[i].Position.Y := 22;
+    FBits[i].Width := 15;
+    FBits[i].Parent := Self;
+  end;
+  Width := 8 * 12 + 4;
 
   const BtnWidth = 18;
   const BtnSpace = 0;
@@ -156,32 +173,24 @@ begin
   btnAllOn.Position.Y := 1;
   btnAllOn.Parent := Self;
 
-  for var I := 1 to 8 do
-  begin
-    FBits[i].Name := 'ckBit' + IntToStr(I);
-    FBits[i].TabOrder := I + 2;
-    FBits[i].Text := '';
-    FBits[i].OnChange := ckBitChange;
-    FBits[i].OnMouseMove := ckBitMouseMove;
-    FBits[i].OnMouseEnter := ckBitMouseEnter;
-    FBits[i].Position.X := (I - 1) * 14;
-    FBits[i].Position.Y := 22;
-    FBits[i].Width := FBits[i].Height;
-    FBits[i].Parent := Self;
-  end;
-
   lblByteIndex.Name := 'lblByteIndex';
   lblByteIndex.Text := '0';
-  lblByteIndex.Position.X := 5;
+  lblByteIndex.Position.X := 2;
   lblByteIndex.Position.Y := 3;
   lblByteIndex.Parent := Self;
 
   lblByteValue.Name := 'lblByteValue';
   lblByteValue.AutoSize := True;
   lblByteValue.Text := '$00';
-  lblByteValue.Position.X := 30;
+  lblByteValue.Position.X := 20;
   lblByteValue.Position.Y := 3;
   lblByteValue.Parent := Self;
+end;
+
+procedure TfrmByte.DoChange;
+begin
+  if Assigned(FOnChange) then
+    FOnChange(Self);
 end;
 
 procedure TfrmByte.SetInvert(const Value: Boolean);
@@ -226,7 +235,7 @@ end;
 function TfrmByte.GetByteIndex: Integer;
 begin
   // Returns 0 if text is invalid, otherwise returns the index number
-  Result := StrToIntDef(lblByteIndex.Text, 0);
+  Result := lblByteIndex.Tag;
 end;
 
 function TfrmByte.GetValue: Byte;
@@ -246,7 +255,7 @@ end;
 
 procedure TfrmByte.SetByteIndex(const Value: Integer);
 begin
-  lblByteIndex.Text := Value.ToString;
+  lblByteIndex.Text := Value.ToHexString(1);
   Tag := Value;
 end;
 
@@ -255,16 +264,15 @@ begin
   var OldChange := FOnChange;
   FOnChange := nil;
   try
-
-  // Update the checkboxes based on the byte bits
-  ckBit1.IsChecked := (Value and $01) <> 0;
-  ckBit2.IsChecked := (Value and $02) <> 0;
-  ckBit3.IsChecked := (Value and $04) <> 0;
-  ckBit4.IsChecked := (Value and $08) <> 0;
-  ckBit5.IsChecked := (Value and $10) <> 0;
-  ckBit6.IsChecked := (Value and $20) <> 0;
-  ckBit7.IsChecked := (Value and $40) <> 0;
-  ckBit8.IsChecked := (Value and $80) <> 0;
+    // Update the checkboxes based on the byte bits
+    ckBit1.IsChecked := (Value and $01) <> 0;
+    ckBit2.IsChecked := (Value and $02) <> 0;
+    ckBit3.IsChecked := (Value and $04) <> 0;
+    ckBit4.IsChecked := (Value and $08) <> 0;
+    ckBit5.IsChecked := (Value and $10) <> 0;
+    ckBit6.IsChecked := (Value and $20) <> 0;
+    ckBit7.IsChecked := (Value and $40) <> 0;
+    ckBit8.IsChecked := (Value and $80) <> 0;
   finally
     FOnChange := OldChange;
   end;

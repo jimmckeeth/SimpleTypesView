@@ -1,5 +1,7 @@
 unit SimpleTypesMain;
 
+{$OVERFLOWCHECKS OFF}
+
 interface
 
 uses
@@ -8,34 +10,54 @@ uses
   System.Rtti, FMX.Grid.Style, FMX.Grid, FMX.ScrollBox, Generics.Collections, Generics.Defaults,
   FMX.Controls.Presentation, FMX.StdCtrls, FMX.Layouts, FMX.Objects, System.TypInfo,
   FMX.ListBox, FMX.TabControl, FMX.Memo.Types, FMX.Memo, uByteFrame;
-  {$M+}
+
 
 type
   TypeUnion = record
     const
-      GuidIndex = 10;
-      ShortStringIndex = 11;
-      WideCharIndex = 12;
-      Real48Index = 6;
       BytesIndex = 0;
-//      AnsiShortStringIndex = 13;
-//      AnsiLongStringIndex = 14;
+      Real48Index = 8;
+      WideCharIndex = 12;
+      AnsiCharIndex = 13;
+      ShortStringIndex = 14;
+      GuidIndex = 15;
+      DateTimeIndex = 16;
+      RectIndex = 17;
+      PointFIndex = 18;
+      ColorsIndex = 19;
+      AlphaColorsIndex = 20;
     case byte of
+      // These MUST be in INDEX order
       BytesIndex: (AsBytes: array [0..15] of Byte);
-      1: (AsCardinal: Cardinal);
-      2: (AsInteger: Integer);
-      3: (AsInt64: Int64);
-      4: (AsSingle: Single);
-      5: (AsDouble: Double);
-      Real48Index: (AsReal48: Real48);
-      7: (AsExtended: Extended);
-      8: (AsCurrency: Currency);
-      9: (AsComp: Comp);
-      GuidIndex: (AsGuid: TGUID);
-      ShortStringIndex: (AsShortString: string[15]);
-      WideCharIndex: (AsWideChar: array [0..7] of WideChar);
-      //AnsiShortStringIndex: (AsAnsiString: AnsiString);
+
+      // --- INTEGERS ---
+      1: (AsCardinal: Cardinal);      // 4 bytes (Unsigned)
+      2: (AsInteger: Integer);        // 4 bytes (Signed)
+      3: (AsInt64: Int64);            // 8 bytes (Signed)
+      4: (AsUInt64: UInt64);          // 8 bytes (Unsigned)
+      5: (AsWord: Word);              // 2 bytes
+
+      // --- FLOATING POINT & TIME ---
+      6: (AsSingle: Single);          // 4 bytes
+      7: (AsDouble: Double);          // 8 bytes
+      Real48Index: (AsReal48: Real48);          // 6 bytes (Legacy)
+      9: (AsExtended: Extended);      // 10 bytes (Win32) or 8 bytes (Win64)
+      10: (AsCurrency: Currency);     // 8 bytes (Fixed point)
+      11: (AsComp: Comp);             // 8 bytes (Integer viewed as float)
+
+      WideCharIndex: (AsWideChar: array [0..7] of WideChar);  // 16 bytes
+      AnsiCharIndex: (AsAnsiChar: array[0..15] of AnsiChar);  // 16 bytes
+      ShortStringIndex: (AsShortString: string[15]);  // 16 bytes
+      GuidIndex: (AsGuid: TGUID);                     // 16 bytes
+
+      DateTimeIndex: (AsDateTime: TDateTime);    // 8 bytes (Date/Time)
+      RectIndex: (AsRect: TRect);         // 16 bytes (Left, Top, Right, Bottom)
+      PointFIndex: (AsPointF: TPointF);   // 16 bytes (X,Y)
+
+      ColorsIndex: (AsColors: array [0..3] of TColor);
+      AlphaColorsIndex: (AsAlphaColors: array [0..3] of TAlphaColor);
   end;
+
   type
   TSimpleTypeViewForm = class(TForm)
     SideLayout: TLayout;
@@ -157,6 +179,10 @@ type
     procedure SpeedButton21Click(Sender: TObject);
     procedure FloatValueChange(Sender: TObject);
     procedure ByteFrameChange(Sender: TObject);
+    procedure StringGrid1DrawColumnCell(Sender: TObject; const Canvas: TCanvas;
+        const Column: TColumn; const Bounds: TRectF; const Row: Integer; const
+        Value: TValue; const State: TGridDrawStates);
+    function CountFrom(const Start, Increment: Single; Memo: TMemo; ShowLabel: TLabel): UInt64;
   private
     { Private declarations }
     Trackers: TObjectList<TTrackBar>;
@@ -174,7 +200,6 @@ type
     procedure RandomizeSliders;
     procedure AllMax;
     procedure AllZeros;
-    function CountFrom(const Start, Increment: Single; Memo: TMemo; ShowLabel: TLabel): UInt64;
     procedure CreateFrames;
   end;
 
@@ -210,11 +235,14 @@ begin
     begin
       StringGrid1.Cells[0,i] := Fields[i].Name;
 
-      if Assigned(Fields[I].FieldType) then
+      if Assigned(Fields[I].FieldType) and not (i in [TheValue.RectIndex, TheValue.PointFIndex]) then
       begin
         StringGrid1.Cells[2, i] := Fields[I].FieldType.TypeSize.ToString;
         case i of
-          TheValue.GuidIndex : StringGrid1.Cells[1, i] := TheValue.AsGuid.ToString;
+          TheValue.DateTimeIndex : try
+            StringGrid1.Cells[1, i] := DateTimeToStr(TheValue.AsDateTime); except end;
+          TheValue.GuidIndex :
+            StringGrid1.Cells[1, i] := TheValue.AsGuid.ToString;
         else
           StringGrid1.Cells[1, i] := Fields[I].GetValue(@TheValue).ToString;
         end;
@@ -222,6 +250,26 @@ begin
       else
       begin
         case i of
+          TheValue.AnsiCharIndex: begin
+            StringGrid1.Cells[1, I] := String(TheValue.AsAnsiChar);
+            StringGrid1.Cells[2, I] := Length(TheValue.AsAnsiChar).ToString;
+          end;
+          TheValue.RectIndex: begin
+            StringGrid1.Cells[1, i] := Format('%x,%x,%x,%x',[TheValue.AsRect.Left, TheValue.AsRect.Top, TheValue.AsRect.Right, TheValue.AsRect.Bottom]);
+            StringGrid1.Cells[2, i] := SizeOf(TheValue.AsRect).ToString;
+          end;
+          TheValue.PointFIndex: begin
+            StringGrid1.Cells[1, i] := Format('%.8e, %.8e',[TheValue.AsPointF.X, TheValue.AsPointF.Y]);
+            StringGrid1.Cells[2, i] := SizeOf(TheValue.AsPointF).ToString;
+          end;
+          TheValue.ColorsIndex: begin
+            StringGrid1.Cells[1, i] := 'Colors';
+            StringGrid1.Cells[2, i] := SizeOf(TheValue.AsColors).ToString;
+          end;
+          TheValue.AlphaColorsIndex: begin
+            StringGrid1.Cells[1, I] := 'AlphaColors';
+            StringGrid1.Cells[2, I] := SizeOf(TheValue.AsAlphaColors).ToString;
+          end;
           TheValue.BytesIndex: begin
             StringGrid1.Cells[1, I] := BytesToHexString(TheValue.AsBytes);
             StringGrid1.Cells[2, I] := Length(TheValue.AsBytes).ToString;
@@ -337,8 +385,6 @@ end;
 
 procedure TSimpleTypeViewForm.CreateFrames;
 const
-  FrameHeight = 38;
-  FrameWidth = 114;
   FrameVSpace = 0;
   FrameHSpace = 15;
 begin
@@ -348,10 +394,8 @@ begin
     LFrame.Parent := pnlBytes;
     LFrame.Name := 'frmByte' + I.ToString;
 
-    LFrame.Height := FrameHeight;
-    LFrame.Width := FrameWidth;
-    LFrame.Position.X := ((I - 1) div 2) * (FrameWidth + FrameHSpace);
-    LFrame.Position.Y := ((I - 1) mod 2) * FrameHeight;
+    LFrame.Position.X := ((I - 1) div 2) * (LFrame.Width + FrameHSpace);
+    LFrame.Position.Y := ((I - 1) mod 2) * LFrame.Height;
 
     // Store in array and set properties
     FByteFrames[I - 1] := LFrame;
@@ -392,10 +436,10 @@ begin
 
   FillChar(TheValue, SizeOf(TheValue), #0);
 
-  PopulateGrid;
-  RandomizeSliders;
-
-
+  TThread.CreateAnonymousThread(procedure begin
+      PopulateGrid;
+     RandomizeSliders;
+  end).Start;
 end;
 
 procedure TSimpleTypeViewForm.TrackBar1Change(Sender: TObject);
@@ -410,7 +454,7 @@ begin
   try
     for var i := 0 to Pred(Trackers.Count) do
     begin
-      Trackers[i].Value := 255 - TheValue.AsBytes[i];//inverted
+      Trackers[i].Value := 255 - TheValue.AsBytes[i]; //inverted
     end;
   finally
     TrackerUpdating := False;
@@ -441,6 +485,7 @@ begin
 
       innerLabel.Text := IntToStr(Round(255-Trackers[i].Value));
     end;
+    FByteFrames[i].ByteValue := TheValue.AsBytes[i];
   end;
   PopulateGrid;
 end;
@@ -564,6 +609,77 @@ begin
       Trackers[i].Value := Trackers[i].Min; //inverted.
       Exit;
     end;
+  end;
+end;
+
+function ColorToAlphaColor(Value: TColor): TAlphaColor;
+var
+  CRec: TColorRec;
+  ARec: TAlphaColorRec;
+begin
+  CRec.Color := Value;
+  ARec.A := CRec.A;
+  ARec.B := CRec.B;
+  ARec.G := CRec.G;
+  ARec.R := CRec.R;
+  Result := ARec.Color;
+end;
+
+procedure TSimpleTypeViewForm.StringGrid1DrawColumnCell(Sender: TObject; const Canvas: TCanvas;
+  const Column: TColumn; const Bounds: TRectF; const Row: Integer;
+  const Value: TValue; const State: TGridDrawStates);
+begin
+  if (row in [TypeUnion.ColorsIndex, TypeUnion.AlphaColorsIndex]) and (Column.Index = 1) then
+  begin
+    for var i := 0 to 3 do
+    begin
+      var qtr := Bounds;
+      qtr.Left := Bounds.Left + (Bounds.width / 4) * i;
+      qtr.Width := Bounds.Width / 4;
+      if row = TypeUnion.AlphaColorsIndex then
+        Canvas.Fill.Color := TheValue.AsAlphaColors[i]
+      else
+        Canvas.Fill.Color := ColorToAlphaColor(TheValue.AsColors[i]);
+      Canvas.FillRect(qtr, 1);
+    end;
+  end
+  else
+  begin
+
+    // 1. Draw Background
+    if TGridDrawState.Selected in State then
+    begin
+      // Use the system selection color or a hardcoded one (e.g., SkyBlue)
+      Canvas.Fill.Color := TAlphaColors.Skyblue;
+      // You can also look up TStyleManager.ActiveStyle... for exact theme colors
+    end
+    else
+    begin
+      Canvas.Fill.Color := TAlphaColors.White; // Or TAlphaColors.Null for transparent
+    end;
+
+    Canvas.FillRect(Bounds, 0, 0, [], 1);
+
+    // 2. Draw Text
+    Canvas.Fill.Color := TAlphaColors.Black; // Reset fill color for text
+
+    Canvas.Font.Assign(StringGrid1.TextSettings.Font);
+
+    var text := Value.ToString;
+    var HAlign := TTextAlign.Leading;
+    if Column.Index = 2 then
+      HAlign := TTextAlign.Trailing;
+
+    // Draw the text
+    Canvas.FillText(
+      Bounds,
+      text,
+      False,               // Word wrap
+      1,                   // Opacity
+      [],                  // RTL v LTR
+      HAlign,              // Horizontal Align
+      TTextAlign.Center    // Vertical Align
+    );
   end;
 end;
 

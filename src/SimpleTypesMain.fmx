@@ -2,8 +2,8 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
   Left = 0
   Top = 0
   Caption = 'Delphi Simple Type Viewer'
-  ClientHeight = 518
-  ClientWidth = 1012
+  ClientHeight = 522
+  ClientWidth = 916
   FormFactor.Width = 320
   FormFactor.Height = 480
   FormFactor.Devices = [Desktop]
@@ -11,25 +11,27 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
   DesignerMasterStyle = 0
   object Layout1: TLayout
     Align = Client
-    Size.Width = 1012.000000000000000000
-    Size.Height = 440.000000000000000000
+    Size.Width = 916.000000000000000000
+    Size.Height = 444.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 0
     object StringGrid1: TStringGrid
       Align = Client
       CanFocus = True
       ClipChildren = True
-      Size.Width = 536.000000000000000000
-      Size.Height = 406.000000000000000000
+      Size.Width = 440.000000000000000000
+      Size.Height = 410.000000000000000000
       Size.PlatformDefault = False
-      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.Font.Size = 14.000000000000000000
       StyledSettings = [Family, Style, FontColor]
       TabOrder = 0
       Options = [Editing, RowLines, Tabs, Header, HeaderClick, CancelEditingByDefault, AutoDisplacement]
+      DefaultDrawing = False
+      OnDrawColumnCell = StringGrid1DrawColumnCell
       OnEditingDone = StringGrid1EditingDone
       OnCellClick = StringGrid1CellClick
-      Viewport.Width = 536.000000000000000000
-      Viewport.Height = 406.000000000000000000
+      Viewport.Width = 420.000000000000000000
+      Viewport.Height = 385.000000000000000000
       object StringColumn1: TStringColumn
         Locked = True
         Header = 'Type'
@@ -40,7 +42,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       object StringColumn2: TStringColumn
         Header = 'Value'
         HeaderSettings.TextSettings.WordWrap = False
-        Size.Width = 297.000000000000000000
+        Size.Width = 265.000000000000000000
       end
       object StringColumn3: TStringColumn
         Header = 'Size'
@@ -50,7 +52,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       end
     end
     object ToolBar1: TToolBar
-      Size.Width = 1012.000000000000000000
+      Size.Width = 916.000000000000000000
       Size.Height = 34.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 2
@@ -77,7 +79,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       object SpeedButton11: TSpeedButton
         Align = Right
         StyledSettings = [Family, Style, FontColor]
-        Position.X = 967.000000000000000000
+        Position.X = 871.000000000000000000
         Size.Width = 45.000000000000000000
         Size.Height = 34.000000000000000000
         Size.PlatformDefault = False
@@ -136,10 +138,10 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
       HitTest = True
       Margins.Top = 10.000000000000000000
       Margins.Bottom = 10.000000000000000000
-      Position.X = 536.000000000000000000
+      Position.X = 440.000000000000000000
       Position.Y = 44.000000000000000000
       Size.Width = 476.000000000000000000
-      Size.Height = 386.000000000000000000
+      Size.Height = 390.000000000000000000
       Size.PlatformDefault = False
       TabOrder = 1
       object Line2: TLine
@@ -149,7 +151,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Opacity = 0.300000011920929000
         Position.X = 331.000000000000000000
         Size.Width = 25.000000000000000000
-        Size.Height = 386.000000000000000000
+        Size.Height = 390.000000000000000000
         Size.PlatformDefault = False
       end
       object Line1: TLine
@@ -159,7 +161,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Opacity = 0.300000011920929000
         Position.X = 219.000000000000000000
         Size.Width = 25.000000000000000000
-        Size.Height = 386.000000000000000000
+        Size.Height = 390.000000000000000000
         Size.PlatformDefault = False
       end
       object Line10: TLine
@@ -169,7 +171,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Opacity = 0.300000011920929000
         Position.X = 107.000000000000000000
         Size.Width = 25.000000000000000000
-        Size.Height = 386.000000000000000000
+        Size.Height = 390.000000000000000000
         Size.PlatformDefault = False
       end
       object HexLayout: TLayout
@@ -366,7 +368,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Margins.Left = 15.000000000000000000
         Margins.Right = 10.000000000000000000
         Size.Width = 451.000000000000000000
-        Size.Height = 302.000000000000000000
+        Size.Height = 306.000000000000000000
         Size.PlatformDefault = False
         TabOrder = 3
         object TrackBar1: TTrackBar
@@ -377,7 +379,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 9.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 15
           OnChange = TrackBar1Change
@@ -391,7 +393,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar2: TTrackBar
@@ -402,7 +404,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 37.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 14
           OnChange = TrackBar1Change
@@ -416,7 +418,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar3: TTrackBar
@@ -427,7 +429,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 65.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 12
           OnChange = TrackBar1Change
@@ -441,7 +443,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar4: TTrackBar
@@ -452,7 +454,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 93.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 10
           OnChange = TrackBar1Change
@@ -466,7 +468,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar5: TTrackBar
@@ -477,7 +479,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 121.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 13
           OnChange = TrackBar1Change
@@ -491,7 +493,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar6: TTrackBar
@@ -502,7 +504,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 149.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 11
           OnChange = TrackBar1Change
@@ -516,7 +518,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar7: TTrackBar
@@ -527,7 +529,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 177.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 9
           OnChange = TrackBar1Change
@@ -541,7 +543,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar8: TTrackBar
@@ -552,7 +554,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 205.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 8
           OnChange = TrackBar1Change
@@ -566,7 +568,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar9: TTrackBar
@@ -577,7 +579,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 233.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 7
           OnChange = TrackBar1Change
@@ -591,7 +593,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar10: TTrackBar
@@ -602,7 +604,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 261.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 5
           OnChange = TrackBar1Change
@@ -616,7 +618,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar12: TTrackBar
@@ -627,7 +629,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 289.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 3
           OnChange = TrackBar1Change
@@ -641,7 +643,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar11: TTrackBar
@@ -652,7 +654,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 320.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 1
           OnChange = TrackBar1Change
@@ -666,7 +668,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar13: TTrackBar
@@ -677,7 +679,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 348.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 6
           OnChange = TrackBar1Change
@@ -691,7 +693,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar14: TTrackBar
@@ -702,7 +704,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 376.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 4
           OnChange = TrackBar1Change
@@ -716,7 +718,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar15: TTrackBar
@@ -727,7 +729,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 404.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 2
           OnChange = TrackBar1Change
@@ -741,7 +743,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
         object TrackBar16: TTrackBar
@@ -752,7 +754,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           Margins.Left = 9.000000000000000000
           Position.X = 435.000000000000000000
           Size.Width = 19.000000000000000000
-          Size.Height = 302.000000000000000000
+          Size.Height = 306.000000000000000000
           Size.PlatformDefault = False
           TabOrder = 0
           OnChange = TrackBar1Change
@@ -766,7 +768,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
             Size.PlatformDefault = False
             TextSettings.HorzAlign = Center
             Text = 'FF'
-            TabOrder = 71
+            TabOrder = 72
           end
         end
       end
@@ -791,6 +793,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 15
         end
         object Label10: TLabel
+          Tag = 1
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 33.000000000000000000
@@ -802,6 +805,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 13
         end
         object Label11: TLabel
+          Tag = 2
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 61.000000000000000000
@@ -813,6 +817,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 14
         end
         object Label12: TLabel
+          Tag = 3
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 89.000000000000000000
@@ -824,6 +829,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 11
         end
         object Label13: TLabel
+          Tag = 4
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 117.000000000000000000
@@ -835,6 +841,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 12
         end
         object Label14: TLabel
+          Tag = 5
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 145.000000000000000000
@@ -846,6 +853,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 9
         end
         object Label15: TLabel
+          Tag = 6
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 173.000000000000000000
@@ -857,6 +865,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 10
         end
         object Label16: TLabel
+          Tag = 7
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 201.000000000000000000
@@ -868,6 +877,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 8
         end
         object Label19: TLabel
+          Tag = 9
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 257.000000000000000000
@@ -879,6 +889,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 7
         end
         object Label20: TLabel
+          Tag = 8
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 229.000000000000000000
@@ -901,6 +912,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 6
         end
         object Label18: TLabel
+          Tag = 10
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 285.000000000000000000
@@ -912,6 +924,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 4
         end
         object Label21: TLabel
+          Tag = 12
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 341.000000000000000000
@@ -923,6 +936,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 0
         end
         object Label22: TLabel
+          Tag = 14
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 397.000000000000000000
@@ -934,6 +948,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 5
         end
         object Label23: TLabel
+          Tag = 15
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 425.000000000000000000
@@ -945,6 +960,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
           TabOrder = 1
         end
         object Label24: TLabel
+          Tag = 13
           Align = Left
           Margins.Left = 1.000000000000000000
           Position.X = 369.000000000000000000
@@ -963,7 +979,7 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
         Margins.Top = 5.000000000000000000
         Margins.Right = 10.000000000000000000
         Position.X = 10.000000000000000000
-        Position.Y = 363.000000000000000000
+        Position.Y = 367.000000000000000000
         Size.Width = 456.000000000000000000
         Size.Height = 23.000000000000000000
         Size.PlatformDefault = False
@@ -1149,8 +1165,8 @@ object SimpleTypeViewForm: TSimpleTypeViewForm
   end
   object pnlBytes: TLayout
     Align = Bottom
-    Position.Y = 440.000000000000000000
-    Size.Width = 1012.000000000000000000
+    Position.Y = 444.000000000000000000
+    Size.Width = 916.000000000000000000
     Size.Height = 78.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 1

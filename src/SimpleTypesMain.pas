@@ -7,7 +7,7 @@ uses
   FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs,
   System.Rtti, FMX.Grid.Style, FMX.Grid, FMX.ScrollBox, Generics.Collections, Generics.Defaults,
   FMX.Controls.Presentation, FMX.StdCtrls, FMX.Layouts, FMX.Objects, System.TypInfo,
-  FMX.ListBox, FMX.TabControl, FMX.Memo.Types, FMX.Memo, uBitFrame;
+  FMX.ListBox, FMX.TabControl, FMX.Memo.Types, FMX.Memo, uByteFrame;
   {$M+}
 
 type
@@ -138,15 +138,7 @@ type
     FloatSize: TComboBox;
     FloatValue: TComboBox;
     Layout1: TLayout;
-    HorzScrollBox1: THorzScrollBox;
-    frmBit1: TfrmBit;
-    frmBit2: TfrmBit;
-    frmBit3: TfrmBit;
-    frmBit4: TfrmBit;
-    frmBit5: TfrmBit;
-    frmBit6: TfrmBit;
-    frmBit7: TfrmBit;
-    frmBit8: TfrmBit;
+    pnlBytes: TLayout;
     procedure FormCreate(Sender: TObject);
     procedure TrackBar1Change(Sender: TObject);
     procedure TrackBar1MouseMove(Sender: TObject; Shift: TShiftState; X,
@@ -164,6 +156,7 @@ type
     procedure SpeedButton11Click(Sender: TObject);
     procedure SpeedButton21Click(Sender: TObject);
     procedure FloatValueChange(Sender: TObject);
+    procedure ByteFrameChange(Sender: TObject);
   private
     { Private declarations }
     Trackers: TObjectList<TTrackBar>;
@@ -172,6 +165,7 @@ type
     TheValue: TypeUnion;
     TrackerUpdating: Boolean;
     Brush: TStrokeBrush;
+    FByteFrames: array [0..15] of TfrmByte;
 
     procedure TrackBarTracking(bar: TtrackBar; x, y: Single);
     procedure UpdateDisplay;
@@ -181,6 +175,7 @@ type
     procedure AllMax;
     procedure AllZeros;
     function CountFrom(const Start, Increment: Single; Memo: TMemo; ShowLabel: TLabel): UInt64;
+    procedure CreateFrames;
   end;
 
 var
@@ -340,8 +335,36 @@ begin
   UpdateTrackers;
 end;
 
+procedure TSimpleTypeViewForm.CreateFrames;
+const
+  FrameHeight = 38;
+  FrameWidth = 114;
+  FrameVSpace = 0;
+  FrameHSpace = 15;
+begin
+  for var I := 1 to 16 do
+  begin
+    var LFrame := TfrmByte.Create(Self);
+    LFrame.Parent := pnlBytes;
+    LFrame.Name := 'frmByte' + I.ToString;
+
+    LFrame.Height := FrameHeight;
+    LFrame.Width := FrameWidth;
+    LFrame.Position.X := ((I - 1) div 2) * (FrameWidth + FrameHSpace);
+    LFrame.Position.Y := ((I - 1) mod 2) * FrameHeight;
+
+    // Store in array and set properties
+    FByteFrames[I - 1] := LFrame;
+    LFrame.ByteIndex := I - 1;
+    LFrame.Invert := not Odd(I);
+    LFrame.OnChange := ByteFrameChange;
+  end;
+end;
+
 procedure TSimpleTypeViewForm.FormCreate(Sender: TObject);
 begin
+  CreateFrames;
+
   TrackerUpdating := False;
   Brush :=  TStrokeBrush.Create(TBrushKind.Solid, TAlphaColors.Black);
 
@@ -509,6 +532,15 @@ begin
   UpdateDisplay;
 end;
 
+procedure TSimpleTypeViewForm.ByteFrameChange(Sender: TObject);
+begin
+  if Sender is TfrmByte then
+  begin
+    var fb := TfrmByte(Sender);
+    Trackers.Items[fb.Index].Value := $FF - fb.ByteValue;
+  end;
+end;
+
 procedure TSimpleTypeViewForm.SpeedButton9Click(Sender: TObject);
 begin
   AllZeros;
@@ -553,7 +585,6 @@ end;
 procedure TSimpleTypeViewForm.TrackBar1MouseDown(Sender: TObject; Button: TMouseButton;
   Shift: TShiftState; X, Y: Single);
 begin
-  if not (sender is TTrackBar) then ShowMessage((Sender as TControl).Name);
   if ssLeft in Shift then
     TrackBarTracking(Sender as TTrackBar, X, Y);
 end;
@@ -561,8 +592,6 @@ end;
 procedure TSimpleTypeViewForm.TrackBar1MouseMove(Sender: TObject; Shift: TShiftState;
   X, Y: Single);
 begin
-  if not (sender is TTrackBar) then ShowMessage((Sender as TControl).Name);
-
   if ssLeft in Shift then
   begin
     var bar := (Sender as TTrackBar);

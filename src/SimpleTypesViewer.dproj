@@ -9,7 +9,7 @@
         <ProjectGuid>{457F7A42-FBDC-4A44-8AC6-DCE3EE6DFC90}</ProjectGuid>
         <ProjectName Condition="'$(ProjectName)'==''">SimpleTypesViewer</ProjectName>
         <ProjectVersion>20.3</ProjectVersion>
-        <TargetedPlatforms>693267</TargetedPlatforms>
+        <TargetedPlatforms>693395</TargetedPlatforms>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
         <Base>true</Base>
@@ -293,8 +293,8 @@
             <Form>SimpleTypeViewForm</Form>
             <FormType>fmx</FormType>
         </DCCReference>
-        <DCCReference Include="uBitFrame.pas">
-            <Form>frmBit</Form>
+        <DCCReference Include="uByteFrame.pas">
+            <Form>frmByte</Form>
             <FormType>fmx</FormType>
             <DesignClass>TFrame</DesignClass>
         </DCCReference>
@@ -322,6 +322,7 @@
             <Platforms>
                 <Platform value="Android">True</Platform>
                 <Platform value="Android64">True</Platform>
+                <Platform value="Linux64">True</Platform>
                 <Platform value="OSX64">True</Platform>
                 <Platform value="OSXARM64">True</Platform>
                 <Platform value="Win32">True</Platform>

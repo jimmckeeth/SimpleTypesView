@@ -5,7 +5,7 @@
         <Config Condition="'$(Config)'==''">Debug</Config>
         <FrameworkType>FMX</FrameworkType>
         <MainSource>SimpleTypesViewer.dpr</MainSource>
-        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <Platform Condition="'$(Platform)'==''">Win64</Platform>
         <ProjectGuid>{457F7A42-FBDC-4A44-8AC6-DCE3EE6DFC90}</ProjectGuid>
         <ProjectName Condition="'$(ProjectName)'==''">SimpleTypesViewer</ProjectName>
         <ProjectVersion>20.3</ProjectVersion>

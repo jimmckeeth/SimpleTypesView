@@ -152,7 +152,7 @@ begin
   btnRandom.Parent := Self;
 
   btnAllToggle.Name := 'btnAllToggle';
-  btnAllToggle.Hint := 'toggle all';
+  btnAllToggle.Hint := 'Toggle';
   btnAllToggle.TabOrder := 1;
   btnAllToggle.Text := 't';
   btnAllToggle.OnClick := btnAllToggleClick;
@@ -163,7 +163,7 @@ begin
   btnAllToggle.Parent := Self;
 
   btnAllOn.Name := 'btnAllOn';
-  btnAllOn.Hint := 'all on/off';
+  btnAllOn.Hint := 'All on/off';
   btnAllOn.TabOrder := 0;
   btnAllOn.Text := 'a';
   btnAllOn.OnClick := btnAllOnClick;

@@ -16,43 +16,42 @@ type
   TypeUnion = record
     const
       BytesIndex = 0;
-      Real48Index = 8;
-      WideCharIndex = 12;
-      AnsiCharIndex = 13;
-      ShortStringIndex = 14;
-      GuidIndex = 15;
-      DateTimeIndex = 16;
-      RectIndex = 17;
-      PointFIndex = 18;
-      ColorsIndex = 19;
-      AlphaColorsIndex = 20;
+      Real48Index = 7;
+      WideCharIndex = 11;
+      AnsiCharIndex = 12;
+      ShortStringIndex = 13;
+      GuidIndex = 14;
+      DateTimeIndex = 15;
+      RectIndex = 16;
+      PointFIndex = 17;
+      ColorsIndex = 18;
+      AlphaColorsIndex = 19;
     case byte of
       // These MUST be in INDEX order
       BytesIndex: (AsBytes: array [0..15] of Byte);
 
       // --- INTEGERS ---
-      1: (AsCardinal: Cardinal);      // 4 bytes (Unsigned)
-      2: (AsInteger: Integer);        // 4 bytes (Signed)
-      3: (AsInt64: Int64);            // 8 bytes (Signed)
-      4: (AsUInt64: UInt64);          // 8 bytes (Unsigned)
-      5: (AsWord: Word);              // 2 bytes
+      1: (AsCardinal: Cardinal);        // 4 bytes (Unsigned)
+      2: (AsInteger: Integer);          // 4 bytes (Signed)
+      3: (AsInt64: Int64);              // 8 bytes (Signed)
+      4: (AsUInt64: UInt64);            // 8 bytes (Unsigned)
 
       // --- FLOATING POINT & TIME ---
-      6: (AsSingle: Single);          // 4 bytes
-      7: (AsDouble: Double);          // 8 bytes
-      Real48Index: (AsReal48: Real48);          // 6 bytes (Legacy)
-      9: (AsExtended: Extended);      // 10 bytes (Win32) or 8 bytes (Win64)
-      10: (AsCurrency: Currency);     // 8 bytes (Fixed point)
-      11: (AsComp: Comp);             // 8 bytes (Integer viewed as float)
+      5: (AsSingle: Single);            // 4 bytes
+      6: (AsDouble: Double);            // 8 bytes
+      Real48Index: (AsReal48: Real48);  // 6 bytes (Legacy)
+      8: (AsExtended: Extended);        // 10 bytes (Win32) or 8 bytes (Win64)
+      9: (AsCurrency: Currency);        // 8 bytes (Fixed point)
+      10: (AsComp: Comp);               // 8 bytes (Integer viewed as float)
 
       WideCharIndex: (AsWideChar: array [0..7] of WideChar);  // 16 bytes
       AnsiCharIndex: (AsAnsiChar: array[0..15] of AnsiChar);  // 16 bytes
-      ShortStringIndex: (AsShortString: string[15]);  // 16 bytes
-      GuidIndex: (AsGuid: TGUID);                     // 16 bytes
+      ShortStringIndex: (AsShortString: string[15]);          // 16 bytes
+      GuidIndex: (AsGuid: TGUID);                             // 16 bytes
 
-      DateTimeIndex: (AsDateTime: TDateTime);    // 8 bytes (Date/Time)
-      RectIndex: (AsRect: TRect);         // 16 bytes (Left, Top, Right, Bottom)
-      PointFIndex: (AsPointF: TPointF);   // 16 bytes (X,Y)
+      DateTimeIndex: (AsDateTime: TDateTime);                 // 8 bytes (Date/Time)
+      RectIndex: (AsRect: TRect);                             // 16 bytes (Left, Top, Right, Bottom)
+      PointFIndex: (AsPointF: TPointF);                       // 8 bytes (X, Y) 2 Singles
 
       ColorsIndex: (AsColors: array [0..3] of TColor);
       AlphaColorsIndex: (AsAlphaColors: array [0..3] of TAlphaColor);

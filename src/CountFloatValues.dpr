@@ -52,6 +52,11 @@ begin
 end;
 
 
+procedure DisplaySingle(value: Single);
+begin
+  Writeln(value);
+end;
+
 function CountBetween(const Start, Finish: Single): UInt64;
 begin
   Writeln('Counting from ',Start,' to ',Finish, ' (32-bit Single precision)');
@@ -95,24 +100,36 @@ begin
 
   until value >= finish;
   Writeln(result, ' = ',value);
+  Writeln;
 end;
 
-
+procedure Spacing;
+begin
+  Writeln;
+  Writeln('------------------------------------');
+  Writeln;
+end;
 
 begin
   WriteLn('Distinct values : ', CountBetween(1,2));  // 8388608
+  Spacing;
   WriteLn('Distinct values : ', CountBetween(0,1));   // 1065353216
+  Spacing;
   WriteLn('Distinct values : ', CountBetween(1, Single.PositiveInfinity));  // 1073741824
+  Spacing;
   WriteLn('Distinct values : ', CountBetween(0, Single.PositiveInfinity));  // 2139095040
+  Spacing;
   WriteLn('Distinct values : ', CountBetween(2, Single.PositiveInfinity));  // 1065353216
+  Spacing;
   WriteLn('Distinct values : ', CountBetween(Single.Epsilon, Single.PositiveInfinity));  // 1065353216
-
-//  WriteLn('Distinct values : ', CountBetween(-0.0, 0));  // 0
-
-//  WriteLn('Distinct values : ', CountBetween(-1, 0));  // 1073741824 -- Infinity
-
-//  WriteLn('Distinct values : ', CountBetween(-1, 0.0));  // 1073741824  -- Infinity
-//  WriteLn('Distinct values : ', CountBetween(-2, -1));  // 1073741824  -- Infinity
+  Spacing;
+  WriteLn('Distinct values : ', CountBetween(-0.0, 0));  // 0
+  Spacing;
+  WriteLn('Distinct values : ', CountBetween(-1, 0));  // 1073741824 -- Infinity
+  Spacing;
+  WriteLn('Distinct values : ', CountBetween(-1, 0.0));  // 1073741824  -- Infinity
+  Spacing;
+  WriteLn('Distinct values : ', CountBetween(-2, -1));  // 1073741824  -- Infinity
 
   ReadLn;
 end.

@@ -9,6 +9,12 @@
         <Projects Include="ManyNaNs.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="CountFloatValues.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="NaNSignalReturns.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -35,14 +41,32 @@
     <Target Name="ManyNaNs:Make">
         <MSBuild Projects="ManyNaNs.dproj" Targets="Make"/>
     </Target>
+    <Target Name="CountFloatValues">
+        <MSBuild Projects="CountFloatValues.dproj"/>
+    </Target>
+    <Target Name="CountFloatValues:Clean">
+        <MSBuild Projects="CountFloatValues.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CountFloatValues:Make">
+        <MSBuild Projects="CountFloatValues.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="NaNSignalReturns">
+        <MSBuild Projects="NaNSignalReturns.dproj"/>
+    </Target>
+    <Target Name="NaNSignalReturns:Clean">
+        <MSBuild Projects="NaNSignalReturns.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="NaNSignalReturns:Make">
+        <MSBuild Projects="NaNSignalReturns.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="SimpleTypesViewer;ManyNaNs"/>
+        <CallTarget Targets="SimpleTypesViewer;ManyNaNs;CountFloatValues;NaNSignalReturns"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="SimpleTypesViewer:Clean;ManyNaNs:Clean"/>
+        <CallTarget Targets="SimpleTypesViewer:Clean;ManyNaNs:Clean;CountFloatValues:Clean;NaNSignalReturns:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="SimpleTypesViewer:Make;ManyNaNs:Make"/>
+        <CallTarget Targets="SimpleTypesViewer:Make;ManyNaNs:Make;CountFloatValues:Make;NaNSignalReturns:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

@@ -126,6 +126,8 @@ begin
     FBits[i].Name := 'ckBit' + IntToStr(I);
     FBits[i].TabOrder := I + 1;
     FBits[i].Text := '';
+    FBits[i].Hint := 'Bit ' + IntToStr(I);
+    FBits[i].ShowHint := True;
     FBits[i].OnChange := ckBitChange;
     FBits[i].OnMouseMove := ckBitMouseMove;
     FBits[i].OnMouseEnter := ckBitMouseEnter;
@@ -175,6 +177,9 @@ begin
 
   lblByteIndex.Name := 'lblByteIndex';
   lblByteIndex.Text := '0';
+  lblByteIndex.Hint := 'Index';
+  lblByteIndex.ShowHint := True;
+  lblByteIndex.HitTest := True;
   lblByteIndex.Position.X := 2;
   lblByteIndex.Position.Y := 3;
   lblByteIndex.Parent := Self;
@@ -182,6 +187,9 @@ begin
   lblByteValue.Name := 'lblByteValue';
   lblByteValue.AutoSize := True;
   lblByteValue.Text := '$00';
+  lblByteValue.Hint := 'Value';
+  lblByteValue.ShowHint := True;
+  lblByteValue.HitTest := True;
   lblByteValue.Position.X := 20;
   lblByteValue.Position.Y := 3;
   lblByteValue.Parent := Self;

@@ -1,12 +1,12 @@
 // The compiler sets the quiet flag on NaN values when they are returned from a function
 // More information on IEEE 754 NaN
 // https://en.wikipedia.org/wiki/NaN#Quiet_NaN
-program NaNSignalBug;
+program NaNSignalReturns;
 
 {$APPTYPE CONSOLE}
 
 uses
-  System.SysUtils;//, SingleUtils in 'SingleUtils.pas';
+  System.SysUtils;
 
 function is_Signaling(const NaN: Single): Boolean;
 begin
@@ -30,10 +30,10 @@ begin
   NaN.Exp := 255;
   NaN.Frac := NaN.Frac and not (1 shl 22);
   Assert(is_Signaling(NaN));
-  Writeln('Correct: ',NaNDetails(NaN),#9, '// Line 33');
+//  Writeln('Made signal: ', NaNDetails(NaN),#9);
 end;
 
-// When a NaN is returned from a function the Signal bit is set
+// When a NaN is returned from a function the Signal bit is cleared
 function SignalingNaN: Single;
 begin
   Result := Single.NaN;
@@ -47,10 +47,10 @@ function NestedNaN: Single;
 begin
   var NaN : Single := SignalingNaN;
   // The quiet bit was set
-  Writeln('WRONG!!: ',NaNDetails(NaN),#9#9, '// Line 50');
+  Writeln('Returned:  ',NaNDetails(NaN),#9, '// Line 50');
   // without returning it from a function it works fine
   MakeSignaling(NaN);
-  Writeln('Correct: ',NaNDetails(NaN),#9, '// Line 53');
+  Writeln('Set local: ',NaNDetails(NaN),#9, '// Line 53');
   Assert(is_Signaling(NaN));
   Writeln(#9,'NestedNaN Returning ',#9,'// Line 55');
   Exit(NaN);
@@ -61,26 +61,11 @@ begin
   try
     var NaN : Single := NestedNaN;
     // The quiet bit was set
-    Writeln('WRONG!!: ',NaNDetails(NaN),#9#9,'// Line 53');
+    Writeln('Returned:  ',NaNDetails(NaN),#9,'// Line 64');
     // without returning it from a function it works fine
     MakeSignaling(NaN);
-    Writeln('Correct: ',NaNDetails(NaN),#9,'// Line 53');
+    Writeln('Set local: ',NaNDetails(NaN),#9,'// Line 67');
     Assert(is_Signaling(NaN));
-
-//    Writeln;
-//    Writeln('-----------------');
-//    Writeln;
-//    Writeln('Default NaN');
-//    WritelnSingleDetails(Single.NaN);
-//    Writeln('-----------------');
-//    Writeln;
-//    Writeln('Singnaling NaN');
-//    WritelnSingleDetails(NaN);
-//    Writeln('-----------------');
-//    Writeln;
-//    Writeln('Returned from Function');
-//    WritelnSingleDetails(SignalingNaN);
-//    Writeln('-----------------');
 
   except
     on E: Exception do
